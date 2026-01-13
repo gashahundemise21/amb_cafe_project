@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMB GT PLC Kaaffee - Afaan Oromoo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="pinned-header">
+        <header> 
+            <!-- Using your professional menu-btn-top style -->
+            <button type="button" class="menu-btn-top" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h4>AMB GT PLC Kaaffee</h4>
+            <button type="button" class="cart-header-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="hdr-badge">0</span>
+            </button>
+        </header>
+
+        <div class="language-section">
+            <a href="/or/"><button class="active">Afaan Oromoo</button></a>
+            <a href="/"><button>English</button></a>
+            <a href="/am/"><button>Amharic</button></a>
+        </div>
+
+        <!-- Category Scroll (Dynamic Anchors) -->
+        <div class="categories" id="category-list">
+            <!-- Categories load via JS - script picks name_oromo from MySQL -->
+        </div>
+    </div>
+
+    <div id="main-content" class="menu-sections">
+        <!-- JS will inject sections here: Ciree, Burger, Pizza, kkf. -->
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="logo">
+        <button class="switch-btn" onclick="toggleMenu()"><i class="fas fa-xmark"></i></button>
+        <ul>
+            <li><a href="#"><i class="fas fa-utensils"></i> Meenuu</a></li>
+            <li class="open-feedback-btn"><a href="#"><i class="fas fa-comments"></i> Yaada</a></li>
+            <li><a href="tel:+251911053798"><i class="fas fa-phone"></i> Nu Argachuuf</a></li>
+        </ul>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedback-modal">
+        <div class="modal-content">
+            <div class="feedback-header">
+                <h2>YAADA KEESSAN</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="feedback-form">
+                <label>Maqaa Guutuu</label>
+                <input type="text" name="full_name" placeholder="Maqaa keessan barreessaa..." required>
+                <label>Yaada</label>
+                <textarea name="comments" rows="4" placeholder="Yaada keessan asitti barreessaa..."></textarea>
+                <button type="submit" class="submit-btn">Ergi</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- THE BEST FOOTER EVER (Oromo Version) -->
+    <footer class="stunning-footer">
+        <!-- <div class="footer-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div> -->
+
+        <div class="footer-container">
+            <!-- 1. Brand Section -->
+            <div class="footer-section brand-info">
+                <h2 class="footer-logo">AMB GENERAL<span> TRADING</span></h2>
+                <p class="footer-tagline">Mi’aawaa qulqulluu, haala gaarii. Shaggar keessatti nyaata aadaa fi ammayyaa kan filatamaa ta’e argattu.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/251911053798" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- 2. Quick Links -->
+            <!-- <div class="footer-section">
+                <h4>Ramaddiiwwan</h4>
+                <ul class="footer-links">
+                    <li><a href="#breakfast">Ciree </a></li>
+                    <li><a href="#burger">Bargarii</a></li>
+                    <li><a href="#pizza">Piizaa</a></li>
+                    <li><a href="#juice">Juusii Haaraya</a></li>
+                </ul>
+            </div> -->
+
+            <!-- 3. Contact Details -->
+            <div class="footer-section">
+                <h4>Nu Argachuuf</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Magaalaa Shaggar, Oromiyaa</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p>+251 911 053 798</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@ambcafe.com</p>
+                </div>
+            </div>
+
+            <!-- 4. Opening Hours -->
+            <div class="footer-section">
+                <h4>Sa'aatii Tajaajilaa</h4>
+                <div class="hours-card">
+                    <p><span>Wiixata - Dilbata:</span> 02:00 AM - 10:00 PM</p>
+                    <div class="open-badge">GUYYAA HUNDA BANADHA</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 AMB GT PLC Kaaffee. Mirgi hundi seeran kan eegame dha.</p>
+            <p class="designer">Kan hojjetame: <span>Gashahun</span></p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

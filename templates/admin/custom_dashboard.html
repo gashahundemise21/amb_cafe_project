@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AMB Cafe | Control Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+    <div class="dash-container">
+        <!-- Sidebar -->
+        <nav class="dash-sidebar">
+            <div class="brand">
+                <img src="{% static 'images/logo.jpg' %}" alt="Logo">
+                <h2>AMB CAFE</h2>
+            </div>
+            <ul>
+                <li class="active"><a href="#"><i class="fas fa-chart-line"></i> Overview</a></li>
+                <li><a href="/admin/amb_cafe/order/"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li><a href="/admin/amb_cafe/menuitem/"><i class="fas fa-utensils"></i> Menu Items</a></li>
+                <li><a href="/admin/amb_cafe/category/"><i class="fas fa-list"></i> Categories</a></li>
+                <hr>
+                <li><a href="/"><i class="fas fa-eye"></i> View Website</a></li>
+                <li><a href="/admin/logout/"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dash-main">
+            <header class="dash-header">
+                <h1>Control Center Overview</h1>
+                <div class="user-info">Welcome, Admin</div>
+            </header>
+
+            <!-- Stat Cards -->
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>{{ stats.pending_orders }}</h3>
+                        <p>Pending Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div>
+                        <h3>{{ stats.today_revenue }} ETB</h3>
+                        <p>Today's Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-hamburger"></i>
+                    <div>
+                        <h3>{{ stats.menu_count }}</h3>
+                        <p>Active Foods</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders Table -->
+            <div class="order-section">
+                <h2>Recent Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td>#{{ order.order_id }}</td>
+                            <td>{{ order.customer_name }}</td>
+                            <td>{{ order.customer_phone }}</td>
+                            <td>{{ order.total_amount }} ETB</td>
+                            <td><span class="status-pill {{ order.status }}">{{ order.status }}</span></td>
+                            <td><a href="/admin/amb_cafe/order/{{ order.id }}/change/" class="edit-btn">View Details</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

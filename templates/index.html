@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMB GT PLC Cafe - English</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="pinned-header">
+       <header> 
+    <!-- Professional Menu Toggle -->
+    <button type="button" class="menu-btn-top" onclick="toggleMenu()" aria-label="Open Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <h4>AMB GT PLC Cafe</h4>
+
+    <!-- Professional Cart Button -->
+    <button type="button" class="cart-header-btn" onclick="openCart()" aria-label="View Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="hdr-badge">0</span>
+    </button>
+      </header>
+
+        <div class="language-section">
+            <a href="/or/"><button>Afaan Oromoo</button></a>
+            <a href="/"><button class="active">English</button></a>
+            <a href="/am/"><button>Amharic</button></a>
+        </div>
+
+        <!-- Category Scroll (Dynamic Anchors) -->
+        <div class="categories" id="category-list">
+            <!-- Categories will load here via JS -->
+        </div>
+    </div>
+
+    <div id="main-content" class="menu-sections">
+        <!-- JS will inject sections here: Breakfast, Salad, Burger, Pizza, etc. -->
+    </div>
+
+    <!-- Sidebar -->
+     <div id="sidebar-overlay" onclick="toggleMenu()" style="position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1999; display:none; backdrop-filter:blur(5px);"></div>
+    <div class="sidebar" id="sidebar">
+        <img src="{% static 'images/logo.jpg' %}" alt="Logo" class="logo">
+        <button class="switch-btn" onclick="toggleMenu()"><i class="fas fa-xmark"></i></button>
+        <ul>
+            <li><a href="#"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li class="open-feedback-btn"><a href="#"><i class="fas fa-comments"></i> Feedback</a></li>
+            <li><a href="tel:+251911053798"><i class="fas fa-phone"></i> Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedback-modal">
+        <div class="modal-content">
+            <div class="feedback-header">
+                <h2>FEEDBACK</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="feedback-form">
+                <label>Name</label>
+                <input type="text" name="full_name" required>
+                <label>Comment</label>
+                <textarea name="comments" rows="4"></textarea>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+<!-- THE BEST FOOTER EVER -->
+    <footer class="stunning-footer">
+        <!-- Visual Wave Effect to separate from menu 
+        <div class="footer-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>-->
+
+        <div class="footer-container">
+            <!-- 1. Brand Section -->
+            <div class="footer-section brand-info">
+                <h2 class="footer-logo">AMB GENERAL TRADING<span> PLC</span></h2>
+                <p class="footer-tagline">Quality taste, Good vibes. Experience the best traditional and modern dishes in Shaggar.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://tiktok.com" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/251911053798" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://instagram.com" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+           
+
+            <!-- 3. Contact Details -->
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>Shaggar City, Oromia</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <p>+251 911 053 798</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@ambcafe.com</p>
+                </div>
+            </div>
+
+            <!-- 4. Opening Hours -->
+            <div class="footer-section">
+                <h4>Hours</h4>
+                <div class="hours-card">
+                    <p><span>Mon - Sun:</span> 08:00 AM - 10:00 PM</p>
+                    <div class="open-badge">OPEN EVERY DAY</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 AMB GT PLC Cafe. All Rights Reserved.</p>
+            <p class="designer">Developed by <span>Gashahun</span></p>
+        </div>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
